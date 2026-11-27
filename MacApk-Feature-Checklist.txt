@@ -1,0 +1,166 @@
+Mac.apk feature checklist
+23 November 2026
+
+Mark one choice per item, or reply with the item numbers under Now, Later, and Skip.
+
+Comparison
+
+The old custom build was Mac.apk 1.0.2306 with protected account support 2.48.
+The installed launcher and shared runtime now come from Mac.apk 1.0.2379.
+All six apps in the pre-upgrade registry still have app wrappers on disk.
+The original launcher, shared runtime, registry snapshot, and original Store
+wrapper are backed up in build/pre-play-store-upgrade. The custom source is
+still in this workspace. The separate protected account service still has a
+2.48 installation receipt. The 1.0.2379 launcher does not have the custom
+integration for that service. This audit checked code and installed artifacts
+and did not read the account vault or verify each app's saved data.
+
+Google Play Store
+
+01  [ ] Now  [ ] Later  [x] Skip
+    Signed-in Google Play Store and catalog browsing.
+    Verified on 1.0.2379 with real Google Play services and Services Framework.
+
+02  [ ] Now  [x] Later  [ ] Skip
+    Keep the Store open reliably and install eligible free apps from its Install
+    button, with the normal macOS approval. Verify the app appears and opens.
+    Isolated tests pass for the ArtManager compatibility fix and for preserving
+    the signature on a wrapper signed from the same launcher template. Neither
+    change is active in the installed build. The reason for the reported
+    closure and a completed install are unverified.
+
+Protected accounts and Authenticator
+
+03  [ ] Now  [ ] Later  [ ] Skip
+    Keychain-backed shared Google login, isolated Android app sessions,
+    per-app account and token permission prompts, and revoke/sign-out controls.
+    Custom implementation is present in the backup and absent from the active
+    1.0.2379 runtime. Its separate service is still installed.
+
+04  [ ] Now  [ ] Later  [ ] Skip
+    Authenticator opens from its normal Finder/Dock icon, with the correct name,
+    icon, and access to its existing protected app data.
+    The required protected-launch integration is absent from 1.0.2379.
+
+05  [ ] Now  [ ] Later  [ ] Skip
+    Authenticator reuses an approved Google account, displays the profile
+    photo, and syncs codes.
+    The old build had successful live sync and photo checks. The custom
+    account, profile, and network bridges are absent from 1.0.2379.
+
+06  [ ] Now  [ ] Later  [ ] Skip
+    Smooth Authenticator scrolling, deliberate pull-to-refresh, and fixes
+    for the dark-region/shadow flicker.
+    The old build had live scrolling and refresh checks. The custom scrolling
+    implementation is absent from 1.0.2379.
+
+LG ThinQ
+
+07  [ ] Now  [ ] Later  [ ] Skip
+    Dashboard and internal appliance screens open and show controls.
+    The old build had verified device-page navigation. The current run reaches
+    the dashboard activity on 1.0.2379, and your screenshot shows a blank
+    window. The old screen initialization adapter is absent.
+
+08  [ ] Now  [ ] Later  [ ] Skip
+    Phone-shaped appliance pages, readable bottom menu labels, working chart
+    clicks, and correct theme colors.
+    Earlier phone layout, labels, and chart clicks were confirmed. Chart
+    dragging was deferred. These custom behaviors need a new live check.
+
+09  [ ] Now  [ ] Later  [ ] Skip
+    LG sign-in opens in genuine Mac Chrome and returns to the app.
+    The old build opened LG's login page in Chrome. The custom browser bridge
+    is absent from 1.0.2379. Complete sign-in needs a live check.
+
+10  [ ] Now  [ ] Later  [ ] Skip
+    LG native file watching and clear errors when an APK is missing split files.
+    Implemented and tested in the old code. The newer build's equivalent
+    behavior on the same LG packages has not been verified.
+
+Sony Sound Connect
+
+11  [ ] Now  [ ] Later  [ ] Skip
+    Start Sound Connect and detect or reconnect to the WH-1000XM4 through
+    macOS Bluetooth.
+    Previously verified with the real headset and two-way control traffic.
+    The old native Bluetooth bridge is absent from 1.0.2379.
+
+12  [ ] Now  [ ] Later  [ ] Skip
+    Show headset battery, codec, ANC/ambient/EQ cards, and All device settings
+    with readable icons, progress indicators, dialog colors, and scrolling.
+    Previously verified in part. Individual hardware effects, firmware update,
+    and cloud backup still need their own tests.
+
+13  [ ] Now  [ ] Later  [ ] Skip
+    BLE scanning and GATT support for apps using macOS CoreBluetooth.
+    Implemented and tested at the API level in the old build. A separate
+    real-device end-to-end test is still open.
+
+Xiaomi Home and My Tata Power
+
+14  [ ] Now  [ ] Later  [ ] Skip
+    Xiaomi startup, login, and post-login device list.
+    The old build fixed startup and delayed exit and verified the visible
+    device list after sign-in. Its Android cookie compatibility patch and
+    lifecycle adapter are absent from 1.0.2379.
+
+15  [ ] Now  [ ] Later  [ ] Skip
+    Xiaomi Home icons, consent buttons, resized panels, and device plug-in
+    certificate compatibility.
+    Some fixes were verified visually and others in fixtures. Live acceptance
+    of all device controls remains open.
+
+16  [ ] Now  [ ] Later  [ ] Skip
+    My Tata Power startup drawing, Report Outage form and Back navigation,
+    and bill PDF rendering.
+    The old build loaded the form and rendered cached bill pages. The custom
+    PDF renderer is absent from 1.0.2379. In-app zoom and paging need a test.
+
+Messaging, games, and launcher
+
+17  [ ] Now  [ ] Later  [ ] Skip
+    Google Messages account selection and WebView restoration, then working
+    sign-in, phone pairing, and messaging.
+    The protected build passed parts of account selection. Messages still
+    stalled at splash in the last documented live test. It was already absent
+    from the installed-app registry snapshot taken before this upgrade.
+
+18  [ ] Now  [ ] Later  [ ] Skip
+    Landscape for Daily Lives of my Countryside and sensible rotation for
+    other games.
+    Both source versions have a manual View > Rotate action. This game's
+    automatic landscape behavior has not been verified on 1.0.2379.
+
+19  [ ] Now  [ ] Later  [ ] Skip
+    Independent app runs, opening an already running window, selected-app Stop,
+    and startup error messages with the correct app log.
+    Implemented in the old launcher. The active launcher comes from the newer
+    release. Each behavior still needs a side-by-side check.
+
+20  [ ] Now  [ ] Later  [ ] Skip
+    Drag-to-Applications DMG with the matching runtime and optional protected
+    account setup.
+    The old 1.0.2306 DMG remains in build/dist. The current test uses the official
+    1.0.2379 launcher plus a local wrapper repair.
+
+21  [ ] Now  [ ] Later  [ ] Skip
+    XSuite startup and its option/activation screen.
+    Previously deferred. The old build contains diagnostic and layout work.
+    A complete fix was never verified.
+
+Evidence in this workspace
+
+docs/compatibility-fixes-2026-10-29.md
+docs/lg-thinq-screen-repair-2026-10-29.md
+docs/lg-thinq-input-theme-labels-2026-10-29.md
+docs/lg-thinq-chrome-signin-2026-10-30.md
+docs/lg-thinq-inotify-2026-10-29.md
+docs/lg-thinq-package-validation-2026-10-29.md
+docs/sound-connect-wh1000xm4-2026-10-29.md
+docs/sound-connect-layout-progress-2026-10-30.md
+docs/protected-shared-login-2026-11-01.md
+docs/shared-google-accounts-2026-11-16.md
+docs/messages-host-restoration-2026-11-17.md
+docs/clean-drag-dmg-2026-11-04.md
+DROIDOVER_HANDOFF.md

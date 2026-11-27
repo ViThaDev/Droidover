@@ -1,0 +1,1 @@
+public final class CronetAndroidBridgeRunner { public static void main(String[] args) throws Exception { System.setProperty("java.vm.name","Dalvik");System.setProperty("java.vendor","The Android Project");System.setProperty("java.runtime.name","Android Runtime");com.macapk.gms.CronetBridgeCheck.main(args); } }
